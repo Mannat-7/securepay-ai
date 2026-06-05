@@ -1,0 +1,6 @@
+{
+  "name": "SecurePay AI",
+  "description": "Advanced neural networks monitoring UPI transactions in real-time. Detect, analyze, and neutralize fraud before it reaches the wallet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

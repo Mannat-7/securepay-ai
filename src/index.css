@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-geist: "Geist", sans-serif;
+  
+  --color-surface-dim: #131314;
+  --color-surface-bright: #3a393a;
+  --color-surface-container-lowest: #0e0e0f;
+  --color-surface-container-low: #1c1b1c;
+  --color-surface-container: #201f20;
+  --color-surface-container-high: #2a2a2b;
+  --color-surface-container-highest: #353436;
+  --color-on-surface: #e5e2e3;
+  --color-on-surface-variant: #c2c6d8;
+  --color-outline: #8c90a1;
+  --color-outline-variant: #424655;
+  --color-primary: #b0c6ff;
+  --color-on-primary: #002d6f;
+  --color-primary-container: #568dff;
+  --color-on-primary-container: #002661;
+  --color-secondary: #e6feff;
+  --color-on-secondary: #003739;
+  --color-secondary-container: #00f4fe;
+  --color-on-secondary-container: #006c71;
+  --color-tertiary: #dcb8ff;
+  --color-on-tertiary: #480081;
+  --color-tertiary-container: #b56eff;
+  --color-on-tertiary-container: #3f0072;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-secondary-fixed: #63f7ff;
+  --color-secondary-fixed-dim: #00dce5;
+  --color-primary-fixed: #d9e2ff;
+  --color-primary-fixed-dim: #b0c6ff;
+  --color-background: #050505;
+}
+
+/* Custom Base */
+body {
+  background-color: #050505;
+  color: #e5e2e3;
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(10, 10, 11, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(10, 10, 11, 0.7);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Micro animations */
+@keyframes scan-line {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(400%); opacity: 0; }
+}
+
+.scanning-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0070FF, transparent);
+  animation: scan-line 3.5s infinite linear;
+}
+
+.scanning-line-cyan {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00dce5, transparent);
+  animation: scan-line 3s infinite linear;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 220, 229, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 220, 229, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 220, 229, 0); }
+}
+
+.pulse-dot {
+  animation: pulse 2s infinite;
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(0, 112, 255, 0.15) 0%, transparent 70%);
+}
+
+.risk-glow {
+  box-shadow: 0px 0px 40px rgba(255, 180, 171, 0.15);
+}
+
+.atmospheric-red {
+  background: radial-gradient(circle at center, transparent 0%, rgba(147, 0, 10, 0.15) 100%);
+}
+
+.mesh-gradient {
+  background-color: #050505;
+  background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 112, 255, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(181, 110, 255, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(0, 112, 255, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(181, 110, 255, 0.1) 0px, transparent 50%);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+.shimmer-btn {
+  background: linear-gradient(90deg, #0070FF, #b56eff, #0070FF);
+  background-size: 200% auto;
+  transition: 0.5s;
+}
+
+.shimmer-btn:hover {
+  background-position: right center;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.live-indicator-pulse {
+  animation: live-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.gauge-mask {
+  clip-path: inset(0 0 50% 0);
+}
